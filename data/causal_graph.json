@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    "inflation_rate",
+    "federal_funds_rate",
+    "unemployment_rate",
+    "gdp_growth",
+    "consumer_sentiment",
+    "treasury_yield_10y",
+    "m2_money_supply"
+  ],
+  "edges": [
+    {
+      "cause": "inflation_rate",
+      "effect": "unemployment_rate",
+      "weight": 0.968
+    },
+    {
+      "cause": "inflation_rate",
+      "effect": "treasury_yield_10y",
+      "weight": 0.969
+    },
+    {
+      "cause": "unemployment_rate",
+      "effect": "inflation_rate",
+      "weight": 0.986
+    },
+    {
+      "cause": "treasury_yield_10y",
+      "effect": "inflation_rate",
+      "weight": 0.959
+    },
+    {
+      "cause": "treasury_yield_10y",
+      "effect": "federal_funds_rate",
+      "weight": 0.973
+    },
+    {
+      "cause": "m2_money_supply",
+      "effect": "inflation_rate",
+      "weight": 0.964
+    },
+    {
+      "cause": "m2_money_supply",
+      "effect": "unemployment_rate",
+      "weight": 0.994
+    },
+    {
+      "cause": "m2_money_supply",
+      "effect": "consumer_sentiment",
+      "weight": 0.996
+    }
+  ],
+  "n_nodes": 7,
+  "n_edges": 8,
+  "last_updated": "2026-02-18T11:25:38.588003"
+}
