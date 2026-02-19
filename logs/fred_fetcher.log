@@ -1,17 +1,17 @@
-2026-02-18 16:52:54.743 | INFO     | __main__:<module>:102 - Starting FRED data fetch...
-2026-02-18 16:52:54.743 | INFO     | __main__:fetch_single:35 - Fetching CPIAUCSL from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:55.279 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched inflation_rate (CPIAUCSL): 60 observations
-2026-02-18 16:52:55.279 | INFO     | __main__:fetch_single:35 - Fetching FEDFUNDS from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:55.734 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched federal_funds_rate (FEDFUNDS): 60 observations
-2026-02-18 16:52:55.735 | INFO     | __main__:fetch_single:35 - Fetching UNRATE from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:56.168 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched unemployment_rate (UNRATE): 60 observations
-2026-02-18 16:52:56.168 | INFO     | __main__:fetch_single:35 - Fetching A191RL1Q225SBEA from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:56.698 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched gdp_growth (A191RL1Q225SBEA): 55 observations
-2026-02-18 16:52:56.699 | INFO     | __main__:fetch_single:35 - Fetching UMCSENT from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:57.094 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched consumer_sentiment (UMCSENT): 59 observations
-2026-02-18 16:52:57.094 | INFO     | __main__:fetch_single:35 - Fetching DGS10 from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:57.601 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched treasury_yield_10y (DGS10): 61 observations
-2026-02-18 16:52:57.601 | INFO     | __main__:fetch_single:35 - Fetching M2SL from 2021-02-19 to 2026-02-18
-2026-02-18 16:52:58.058 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched m2_money_supply (M2SL): 59 observations
-2026-02-18 16:52:58.061 | SUCCESS  | __main__:fetch_all:63 - Fetched 62 monthly observations across 7 indicators
-2026-02-18 16:52:58.069 | SUCCESS  | __main__:<module>:112 - Saved to data/indicators_raw.csv and data/indicators_yoy.csv
+2026-02-19 18:16:47.167 | INFO     | __main__:<module>:102 - Starting FRED data fetch...
+2026-02-19 18:16:47.167 | INFO     | __main__:fetch_single:35 - Fetching CPIAUCSL from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:47.667 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched inflation_rate (CPIAUCSL): 60 observations
+2026-02-19 18:16:47.667 | INFO     | __main__:fetch_single:35 - Fetching FEDFUNDS from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:48.053 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched federal_funds_rate (FEDFUNDS): 60 observations
+2026-02-19 18:16:48.053 | INFO     | __main__:fetch_single:35 - Fetching UNRATE from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:48.431 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched unemployment_rate (UNRATE): 60 observations
+2026-02-19 18:16:48.431 | INFO     | __main__:fetch_single:35 - Fetching A191RL1Q225SBEA from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:48.824 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched gdp_growth (A191RL1Q225SBEA): 55 observations
+2026-02-19 18:16:48.824 | INFO     | __main__:fetch_single:35 - Fetching UMCSENT from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:49.218 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched consumer_sentiment (UMCSENT): 59 observations
+2026-02-19 18:16:49.219 | INFO     | __main__:fetch_single:35 - Fetching DGS10 from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:49.698 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched treasury_yield_10y (DGS10): 61 observations
+2026-02-19 18:16:49.698 | INFO     | __main__:fetch_single:35 - Fetching M2SL from 2021-02-20 to 2026-02-19
+2026-02-19 18:16:50.110 | SUCCESS  | __main__:fetch_all:54 - ✓ Fetched m2_money_supply (M2SL): 59 observations
+2026-02-19 18:16:50.118 | SUCCESS  | __main__:fetch_all:63 - Fetched 62 monthly observations across 7 indicators
+2026-02-19 18:16:50.126 | SUCCESS  | __main__:<module>:112 - Saved to data/indicators_raw.csv and data/indicators_yoy.csv
