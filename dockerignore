@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+*.log
+google-cloud-sdk/
+google-cloud-cli-darwin-arm.tar.gz

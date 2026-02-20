@@ -10,7 +10,7 @@ Full Streamlit dashboard with:
 
 Run with: python3 -m streamlit run app.py
 """
-
+import pandas as pd
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -74,16 +74,15 @@ st.markdown("""
 
 
 # ─── Data Loading ────────────────────────────────────────────
+# ─── Data Loading ────────────────────────────────────────────
 @st.cache_data(ttl=300)
 def load_data():
     try:
         df = pd.read_csv("data/indicators_raw.csv", index_col="date", parse_dates=True)
         return df.dropna(how="all")
     except FileNotFoundError:
-        st.error("Run python3 fred_fetcher.py first!")
         return None
-
-
+    
 @st.cache_data(ttl=60)
 def load_causal_graph():
     try:
