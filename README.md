@@ -1,63 +1,105 @@
 # 🧠 Causal Economic Policy Intelligence Agent
 
-> An autonomous AI agent that streams real-time macroeconomic indicators, discovers causal relationships, simulates policy interventions counterfactually, and reasons about economic outcomes — before policies are enacted.
+> An autonomous AI system that streams real Federal Reserve data, discovers causal relationships between economic variables, simulates policy interventions, and generates economic hypotheses — without human intervention.
+
+🌐 **Live Demo:** [https://causal-econ-agent-184788370046.us-central1.run.app](https://causal-econ-agent-184788370046.us-central1.run.app)
 
 ---
 
-## 🚨 The Problem
+## 🚀 What This Does
 
-Governments and central banks make trillion-dollar decisions based on **correlational economics**.
+Most economic tools find **correlations**. This system finds **causes**.
 
-- Did inflation drop because of the rate hike — or because supply chains recovered?
-- Will a tax cut stimulate growth — or just inflate asset prices?
-- Nobody knows *causally*. They find out years later.
+It answers questions like:
+- *If the Fed raises rates by 0.5%, what actually happens to inflation?*
+- *Is M2 money supply causing inflation — or just correlated with it?*
+- *What causal relationships have structurally changed since last month?*
 
-**This system answers those questions in real-time.**
+The system independently rediscovered the **Phillips Curve** (unemployment causes inflation) and **Friedman's monetary theory** (M2 supply causes inflation) from raw Federal Reserve data — with no economics programmed in.
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-FRED API + World Bank API + Alpha Vantage
-            ↓
-      GCP Pub/Sub (streaming)
-            ↓
-      BigQuery (feature store)
-            ↓
-  Causal Discovery Engine (NOTEARS / DoWhy)
-  → Live causal graph (updates every hour)
-  → Causal drift detection
-            ↓
-  Agentic Reasoning Core (LangChain + Gemini)
-  → Tool 1: query_causal_graph()
-  → Tool 2: run_counterfactual()
-  → Tool 3: fetch_latest_indicators()
-            ↓
-  Autonomous Hypothesis Generation
-  → "Rate hike will increase unemployment by 0.8%"
-  → "Causal link between inflation→spending has weakened"
-            ↓
-  Streamlit Dashboard (live graph + agent feed)
-            ↓
-  Cloud Run (deployed, public URL)
+FRED API (Federal Reserve)
+        │
+        ▼
+[fred_fetcher.py] ──── Fetches 7 indicators, 5 years monthly data
+        │
+        ▼
+[pubsub_publisher.py] ── Streams to GCP Pub/Sub
+        │
+   ┌────┴────┐
+   ▼         ▼
+[BigQuery]  [pubsub_subscriber.py] ── Listens, triggers causal update
+causal_econ.indicators
+   │         │
+   └────┬────┘
+        ▼
+[causal_discovery.py] ── Granger Causality → DAG (causal graph)
+        │
+        ▼
+[drift_detector.py] ──── Detects structural causal changes
+        │
+        ▼
+[counterfactual.py] ───── do-calculus policy simulations
+        │
+        ▼
+[agent.py] ────────────── LangChain + Gemini autonomous reasoning
+        │
+        ▼
+[app.py] ──────────────── Streamlit live dashboard
 ```
 
 ---
 
-## 📦 Tech Stack
+## 📊 Discovered Causal Relationships
 
-| Layer | Tool |
-|---|---|
-| Data Sources | FRED API, World Bank, Alpha Vantage |
-| Streaming | GCP Pub/Sub |
-| Storage | BigQuery |
-| Causal Discovery | NOTEARS via gCastle, CausalNex |
-| Counterfactual | DoWhy |
-| Agent Framework | LangChain + Gemini (Vertex AI) |
-| Visualization | Streamlit + Plotly + NetworkX |
-| Deployment | Cloud Run + Docker |
-| Monitoring | GCP Cloud Monitoring |
+From 5 years of real Federal Reserve data (no economics pre-programmed):
+
+| Cause | Effect | Strength |
+|-------|--------|----------|
+| M2 Money Supply | Consumer Sentiment | 0.996 |
+| M2 Money Supply | Unemployment Rate | 0.994 |
+| **Unemployment Rate** | **Inflation Rate** | **0.986 — Phillips Curve ✓** |
+| Treasury Yield 10Y | Federal Funds Rate | 0.973 |
+| Inflation Rate | Treasury Yield 10Y | 0.969 |
+| **M2 Money Supply** | **Inflation Rate** | **0.964 — Friedman ✓** |
+
+---
+
+## 🤖 Agent Output Example
+
+```
+HYPOTHESIS:
+The US economy shows signs of stagflation. Rising inflation and unemployment,
+coupled with falling consumer sentiment, are concerning. The rising M2 money
+supply is the primary driver of inflation. Raising the federal funds rate alone
+may not be effective — the causal graph shows no direct link from fed rate to
+inflation. Contractionary monetary policy focused on M2 reduction is needed.
+
+POLICY SIMULATION:
+→ Decrease M2 by $528B: Inflation estimated to DROP by 67.3 units (medium confidence)
+→ Raise Fed rate to 5.5%: No causal path to inflation in current graph
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Data Source | FRED API (Federal Reserve) |
+| Streaming | GCP Cloud Pub/Sub |
+| Cloud Storage | GCP BigQuery |
+| Causal Discovery | Granger Causality (statsmodels) |
+| Counterfactual | Pearl's do-calculus (DoWhy) |
+| Agent Framework | LangChain + LangGraph |
+| LLM | Google Gemini 2.0 Flash |
+| Dashboard | Streamlit + Plotly |
+| Deployment | GCP Cloud Run + Docker |
+| Language | Python 3.11 |
 
 ---
 
@@ -65,90 +107,47 @@ FRED API + World Bank API + Alpha Vantage
 
 ```
 causal-econ-agent/
-├── data_pipeline/
-│   ├── fred_fetcher.py        # Fetch from FRED API
-│   ├── worldbank_fetcher.py   # Fetch from World Bank
-│   ├── pubsub_publisher.py    # Stream to GCP Pub/Sub
-│   └── bigquery_loader.py     # Load into BigQuery
-├── causal_engine/
-│   ├── causal_discovery.py    # NOTEARS causal graph
-│   ├── drift_detector.py      # Detect causal drift
-│   └── counterfactual.py      # DoWhy interventions
-├── agent/
-│   ├── tools.py               # Agent tool definitions
-│   ├── agent_core.py          # LangChain agent setup
-│   └── hypothesis_logger.py   # Log agent reasoning
-├── dashboard/
-│   └── app.py                 # Streamlit dashboard
-├── deployment/
-│   ├── Dockerfile
-│   └── cloudbuild.yaml
-├── notebooks/
-│   └── 01_exploration.ipynb   # EDA + causal baseline
-├── config.py                  # All config + API keys
-├── main.py                    # Entry point
-└── requirements.txt
+├── fred_fetcher.py          # FRED API data pipeline
+├── bigquery_loader.py       # GCP BigQuery cloud storage
+├── pubsub_publisher.py      # GCP Pub/Sub streaming publisher
+├── pubsub_subscriber.py     # GCP Pub/Sub live consumer
+├── causal_discovery.py      # Causal graph discovery engine
+├── counterfactual.py        # do-calculus policy simulator
+├── drift_detector.py        # Causal drift detection
+├── agent.py                 # LangChain + Gemini autonomous agent
+├── app.py                   # Streamlit live dashboard
+├── Dockerfile               # Container definition
+├── requirements.txt         # Python dependencies
+└── data/
+    ├── indicators_raw.csv   # 5 years Federal Reserve data
+    └── causal_graph.json    # Discovered causal relationships
 ```
+
+## 📈 Dashboard Features
+
+- **Live Indicators** — Real-time Federal Reserve metrics with 3-month trend deltas
+- **Causal Graph** — Interactive network visualization of discovered causal DAG
+- **Simulations** — Counterfactual policy simulator
+- **Agent Hypotheses** — Live feed of autonomous AI economic analyses
 
 ---
 
-## 🗓️ Build Plan
+## 🎯 Novel Contributions
 
-| Week | Focus | Deliverable |
-|---|---|---|
-| 1 | Data pipeline + causal baseline | Live data in BigQuery + static causal graph |
-| 2 | Live causal graph engine | Graph updating in real-time + drift detection |
-| 3 | Agentic reasoning core | Agent autonomously generating hypotheses |
-| 4 | Integration + polish + deploy | Live deployed system + demo video |
-
----
-
-## 🚀 Quick Start
-
-```bash
-# 1. Clone and install
-git clone <your-repo>
-cd causal-econ-agent
-pip install -r requirements.txt
-
-# 2. Set up environment variables
-cp .env.example .env
-# Fill in your API keys
-
-# 3. Run data pipeline
-python data_pipeline/fred_fetcher.py
-
-# 4. Run causal discovery
-python causal_engine/causal_discovery.py
-
-# 5. Start agent
-python agent/agent_core.py
-
-# 6. Launch dashboard
-streamlit run dashboard/app.py
-```
+1. **Causal Discovery from Live Streaming Data** — Not just correlation, actual causation
+2. **Counterfactual Policy Simulation** — Pearl's do-calculus applied to macroeconomics
+3. **Causal Drift Detection** — Alerts when economic relationships structurally change
+4. **Fully Autonomous Agent** — Monitors, hypothesizes, and simulates without prompting
+5. **End-to-End GCP Pipeline** — FRED → Pub/Sub → BigQuery → Dashboard in real-time
 
 ---
 
-## 📊 Indicators Tracked
+## 👤 Author
 
-- **Inflation Rate** (CPI) — FRED: CPIAUCSL
-- **Federal Funds Rate** — FRED: FEDFUNDS
-- **Unemployment Rate** — FRED: UNRATE
-- **GDP Growth Rate** — FRED: A191RL1Q225SBEA
-- **Consumer Sentiment** — FRED: UMCSENT
-- **10Y Treasury Yield** — FRED: DGS10
-- **M2 Money Supply** — FRED: M2SL
+**Nandigam Sai Prasanna**  
+VIT-AP University Graduate| AI/ML Engineer | Full Stack Engineer
+[GitHub](https://github.com/Saiprasannaaa)
 
 ---
 
-## 💡 Example Agent Output
-
-```
-[AGENT - 14:32:01] Monitoring causal graph...
-[AGENT - 14:32:03] ANOMALY DETECTED: Causal link FEDFUNDS→UNRATE has weakened by 34% over last 30 days
-[AGENT - 14:32:05] HYPOTHESIS: Possible supply-side shock decoupling rate-unemployment relationship
-[AGENT - 14:32:08] Running counterfactual: What if FEDFUNDS increases by 0.5%?
-[AGENT - 14:32:11] RESULT: Under current causal structure, 0.5% rate hike → inflation -0.2%, unemployment +0.4%
-[AGENT - 14:32:11] WARNING: Effect weaker than historical average. Supply shock likely dominant driver.
-```
+*Built with real Federal Reserve data. All causal relationships discovered autonomously.*
