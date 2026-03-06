@@ -148,7 +148,7 @@ causal-econ-agent/
 
 **Nandigam Sai Prasanna**  
 M.Tech Computer Science, VIT-AP University  
-AI/ML Engineer | Causal Inference | Agentic AI Systems  
+AI/ML Intern @ Intel Corporation | Causal Inference | Agentic AI Systems  
 [GitHub](https://github.com/Saiprasannaaa) · [LinkedIn](https://linkedin.com/in/nandigam-sai-prasanna)
 
 ---
