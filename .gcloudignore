@@ -6,3 +6,7 @@ __pycache__/
 google-cloud-sdk/
 google-cloud-cli-darwin-arm.tar.gz
 *.log
+service-account.json
+.env
+config.py
+*.json
